@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spending Limits - Finance Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: "class" };</script>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors">
+  <nav class="bg-slate-900 text-white shadow-md border-b border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="text-lg font-bold tracking-tight flex items-center gap-2"><span class="bg-blue-600 px-2 py-0.5 rounded-lg text-sm">$</span>Finance Tracker</a>
+      <div class="flex flex-wrap items-center gap-2 text-sm font-medium"><a href="index.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white">Dashboard</a><a href="categories.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white">Categories</a><a href="limits.html" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white">Limits</a><a href="history.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white">History</a><select id="currency-select" aria-label="Currency" class="bg-slate-800 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-700 ml-1"><option value="$">$ USD</option><option value="₹">₹ INR</option><option value="€">€ EUR</option><option value="£">£ GBP</option></select><button id="btn-theme" type="button" class="bg-slate-800 hover:bg-slate-700 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-700">🌙 Dark</button></div>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <div><h1 class="text-2xl font-bold text-slate-900 dark:text-white">Spending Limits & Alerts</h1><p class="text-sm text-slate-500 dark:text-slate-400">Set Daily, Weekly, and Monthly limits — click any day tile below to inspect its payments</p></div>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm space-y-5">
+      <h2 class="text-lg font-bold text-slate-900 dark:text-white">Set Your Budget Limits</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4"><div><label for="daily-limit" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Daily Limit</label><input type="number" id="daily-limit" min="1" step="1" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 dark:bg-slate-800 rounded-xl text-sm font-semibold"></div><div><label for="weekly-limit" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Weekly Limit</label><input type="number" id="weekly-limit" min="1" step="1" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 dark:bg-slate-800 rounded-xl text-sm font-semibold"></div><div><label for="monthly-limit" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Monthly Limit</label><input type="number" id="monthly-limit" min="1" step="1" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 dark:bg-slate-800 rounded-xl text-sm font-semibold"></div></div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div id="status-daily" class="rounded-xl p-4 border"><div class="flex justify-between items-center text-xs font-semibold uppercase"><span>Today</span><span id="badge-daily" class="px-2 py-0.5 rounded-full">OK</span></div><strong id="today-spent" class="block text-lg mt-1">$0 / $50</strong></div>
+        <div id="status-weekly" class="rounded-xl p-4 border"><div class="flex justify-between items-center text-xs font-semibold uppercase"><span>This Week</span><span id="badge-weekly" class="px-2 py-0.5 rounded-full">OK</span></div><strong id="week-spent" class="block text-lg mt-1">$0 / $250</strong></div>
+        <div id="status-monthly" class="rounded-xl p-4 border"><div class="flex justify-between items-center text-xs font-semibold uppercase"><span>This Month</span><span id="badge-monthly" class="px-2 py-0.5 rounded-full">OK</span></div><strong id="month-spent" class="block text-lg mt-1">$0 / $1000</strong></div>
+      </div>
+    </section>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm"><div class="flex items-center justify-between mb-3"><h2 class="text-lg font-bold text-slate-900 dark:text-white">Weekly Tracker (This Month)</h2><span class="text-xs font-semibold text-red-600 bg-red-50 dark:bg-red-950/60 px-2.5 py-1 rounded-full">Red = Overspent</span></div><div id="weeks-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3"></div></section>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm space-y-4"><div class="flex items-center justify-between"><h2 class="text-lg font-bold text-slate-900 dark:text-white">Daily Tracker (Click a Day to Inspect)</h2><span class="text-xs font-semibold text-red-600 bg-red-50 dark:bg-red-950/60 px-2.5 py-1 rounded-full">Red = Overspent</span></div><div id="days-grid" class="grid grid-cols-4 sm:grid-cols-7 gap-2"></div><div id="day-details" class="hidden pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2"><div class="flex items-center justify-between"><h3 id="day-details-title" class="text-sm font-bold text-slate-900 dark:text-white">Day Details</h3><span id="day-details-status" class="text-xs font-semibold px-2.5 py-0.5 rounded-full"></span></div><ul id="day-details-list" class="space-y-2"></ul></div></section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

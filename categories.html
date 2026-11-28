@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories - Finance Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: "class" };
+  </script>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors">
+
+  <!-- SHARED NAVIGATION BAR -->
+  <nav class="bg-slate-900 text-white shadow-md border-b border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="text-lg font-bold tracking-tight flex items-center gap-2">
+        <span class="bg-blue-600 px-2 py-0.5 rounded-lg text-sm">$</span>
+        Finance Tracker
+      </a>
+      <div class="flex flex-wrap items-center gap-2 text-sm font-medium">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white">Dashboard</a>
+        <a href="categories.html" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white">Categories</a>
+        <a href="limits.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white">Limits</a>
+        <a href="history.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white">History</a>
+        <select id="currency-select" aria-label="Currency"
+          class="bg-slate-800 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-700 ml-1">
+          <option value="$">$ USD</option>
+          <option value="₹">₹ INR</option>
+          <option value="€">€ EUR</option>
+          <option value="£">£ GBP</option>
+        </select>
+        <button id="btn-theme" type="button" title="Toggle Dark Mode"
+          class="bg-slate-800 hover:bg-slate-700 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-700">
+          🌙 Dark
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Categories & Needs vs. Wants</h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Every payment belongs to one of 5 categories and goes into either Needs or Wants</p>
+    </div>
+
+    <section class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm space-y-4">
+      <h2 class="text-lg font-bold text-slate-900 dark:text-white">Needs vs. Wants Split (All Payments This Month)</h2>
+      <div class="flex justify-between text-sm font-semibold">
+        <span id="needs-summary" class="text-blue-600 dark:text-blue-400">Needs: $0.00 (0%)</span>
+        <span id="wants-summary" class="text-amber-600 dark:text-amber-400">Wants: $0.00 (0%)</span>
+      </div>
+      <div class="w-full h-4 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden flex">
+        <div id="needs-bar" class="bg-blue-600 h-full transition-all" style="width: 0%"></div>
+        <div id="wants-bar" class="bg-amber-500 h-full transition-all" style="width: 0%"></div>
+      </div>
+      <p id="bucket-advice" class="text-xs font-medium px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+        Add expenses to see your Needs vs. Wants balance.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Spending by Category</h2>
+      <div id="category-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
